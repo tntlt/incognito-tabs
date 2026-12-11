@@ -1,0 +1,33 @@
+name: Release Extension ZIP
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Package Chrome extension ZIP
+        run: |
+          mkdir -p dist/incognito-tabs
+          cp manifest.json background.js cookie_jar.js page_isolation.js popup.html popup.css popup.js LICENSE README.md dist/incognito-tabs/
+          cp -r icons dist/incognito-tabs/
+          cd dist
+          zip -r "../incognito-tabs-${GITHUB_REF_NAME}.zip" incognito-tabs
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "incognito-tabs-${GITHUB_REF_NAME}.zip" \
+            --title "Incognito Tabs ${GITHUB_REF_NAME}" \
+            --generate-notes

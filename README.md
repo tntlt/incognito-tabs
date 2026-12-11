@@ -1,5 +1,9 @@
 # Incognito Tabs — Per-Tab Cookie & Session Isolation
 
+[![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4f46e5)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
+[![Latest Release](https://img.shields.io/github/v/release/tntlt/incognito-tabs?color=10b981)](https://github.com/tntlt/incognito-tabs/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 A Chrome Manifest V3 extension that gives **each Incognito tab its own isolated cookies and storage**, so you can sign in or register multiple accounts on the same website side-by-side without affecting your regular Chrome browser.
 
 ![Incognito Tabs Popup](docs/popup-screenshot.png)
@@ -43,13 +47,13 @@ Each isolated tab receives an independent session (`S1`, `S2`, …) with its own
 
 ## Installation (Load Unpacked)
 
-1. Clone or download this repository to a local folder:
+1. Download the latest ZIP from [**Releases**](https://github.com/tntlt/incognito-tabs/releases/latest) and extract it (or clone via Git):
    ```bash
    git clone https://github.com/tntlt/incognito-tabs.git
    ```
 2. Open **`chrome://extensions`** in Chrome.
 3. Enable **Developer mode** (toggle in the top-right corner).
-4. Click **Load unpacked** and select the cloned folder.
+4. Click **Load unpacked** and select the extracted/cloned folder (containing `manifest.json`).
 5. Click **Details** on **Incognito Tabs** and enable **Allow in Incognito** *(required by Chrome so the extension can run inside Incognito windows)*.
 
 ---
