@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incognito Tabs</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" class="logo" />
+        <div>
+          <h1>Incognito Tabs</h1>
+          <p class="subtitle">Per-tab isolated cookies &amp; storage</p>
+        </div>
+      </div>
+      <button id="btn-new-tab" class="btn btn-primary" title="Shortcut: Alt+Shift+I">
+        + New Isolated Tab
+      </button>
+    </header>
+
+    <div id="incognito-warning" class="warning-banner" hidden>
+      <div>
+        <strong>Allow in Incognito is off.</strong> Enable <em>Allow in Incognito</em> in extension details so tabs in Incognito windows can be isolated.
+      </div>
+      <button id="btn-open-ext-settings" class="btn btn-sm btn-warning">Open Settings</button>
+    </div>
+
+    <section class="card current-tab-card" id="current-tab-card">
+      <div class="card-header">
+        <span class="section-label">CURRENT TAB</span>
+        <span id="current-badge" class="pill pill-muted">Normal (Shared)</span>
+      </div>
+      <div id="current-url" class="current-url">Loading...</div>
+      <div id="current-actions" class="action-row"></div>
+    </section>
+
+    <section class="card settings-card">
+      <label class="toggle-row">
+        <div>
+          <div class="toggle-title">Incognito windows only</div>
+          <div class="toggle-desc">Keep regular Chrome completely untouched</div>
+        </div>
+        <input type="checkbox" id="toggle-incognito-only" />
+      </label>
+      <label class="toggle-row">
+        <div>
+          <div class="toggle-title">Auto-isolate all new tabs</div>
+          <div class="toggle-desc">Every new tab starts with a fresh cookie jar</div>
+        </div>
+        <input type="checkbox" id="toggle-auto-isolate" />
+      </label>
+      <label class="toggle-row">
+        <div>
+          <div class="toggle-title">Popups inherit parent session</div>
+          <div class="toggle-desc">Keep OAuth / login popups in the same account</div>
+        </div>
+        <input type="checkbox" id="toggle-inherit-popups" />
+      </label>
+    </section>
+
+    <section class="sessions-section">
+      <div class="section-header">
+        <span class="section-label">ACTIVE ISOLATED TABS</span>
+        <span id="session-count" class="count-pill">0</span>
+      </div>
+      <div id="sessions-list" class="sessions-list">
+        <div class="empty-state">No isolated tabs open yet.</div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Each isolated tab is marked with a colored tab-group badge (<code>S1</code>, <code>S2</code>…) in Chrome's tab bar. Do not click <strong>Cancel</strong> on Chrome's debug bar or open <code>F12</code> DevTools on an isolated tab, as that detaches isolation for that tab.
+    </footer>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

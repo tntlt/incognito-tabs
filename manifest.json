@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Incognito Tabs — Per-Tab Cookie & Session Isolation",
+  "version": "1.0.0",
+  "description": "Isolates cookies, localStorage, sessionStorage, IndexedDB, and Cache per tab so you can sign up or log into multiple accounts on the same site simultaneously.",
+  "permissions": [
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "storage",
+    "contextMenus",
+    "declarativeNetRequest",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Incognito Tabs",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "commands": {
+    "new-isolated-tab": {
+      "suggested_key": {
+        "default": "Alt+Shift+I"
+      },
+      "description": "Open a new isolated incognito tab"
+    }
+  }
+}
