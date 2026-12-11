@@ -1,7 +1,7 @@
 # Incognito Tabs — Per-Tab Cookie & Session Isolation
 
 [![Manifest V3](https://img.shields.io/badge/Chrome-Manifest%20V3-4f46e5)](https://developer.chrome.com/docs/extensions/develop/migrate/what-is-mv3)
-[![Latest Release](https://img.shields.io/github/v/release/tntlt/incognito-tabs?color=10b981)](https://github.com/tntlt/incognito-tabs/releases/latest)
+[![Latest Release](https://img.shields.io/badge/release-v1.0.0-10b981)](https://github.com/tntlt/incognito-tabs/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 A Chrome Manifest V3 extension that gives **each Incognito tab its own isolated cookies and storage**, so you can sign in or register multiple accounts on the same website side-by-side without affecting your regular Chrome browser.
