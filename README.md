@@ -6,6 +6,10 @@
 
 A Chrome Manifest V3 extension that gives **each Incognito tab its own isolated cookies and storage**, so you can sign in or register multiple accounts on the same website side-by-side without affecting your regular Chrome browser.
 
+> [!WARNING]
+> **Do NOT close the `"started debugging this browser"` bar!**
+> Chrome displays this bar because `chrome.debugger` is required to isolate `HttpOnly` cookies per tab. Leave that bar open while using isolated tabs — clicking **Cancel**, clicking **`×`**, or pressing **`F12` (DevTools)** detaches the debugger and immediately breaks isolation for those tabs. *(To hide the bar permanently without breaking isolation, launch Chrome with `--silent-debugger-extension-api` — see [Important Notes](#important-notes--limitations).)*
+
 ![Incognito Tabs Popup](docs/popup-screenshot.png)
 
 ---
